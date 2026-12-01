@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\newcommand{\Pow}{\mathrm{Z}[[q]]}
+\newcommand{\coef}[1]{[q^{#1}]}
+\begin{document}
+\begin{center}
+{\Large\bfseries Why pairs of partitions appear in a lattice-walk limit}\par
+\smallskip
+{\normalsize A coefficientwise proof for MathOverflow 44048}\par
+\end{center}
+
+In 2010 Vasu vineet observed that a polynomial deformation of triangular-lattice walk counts appeared to have a familiar limit. Its coefficient of degree $d$ seemed to count the ordered pairs of integer partitions whose sizes add to $d$ [1]. We establish the observation and give a threshold for exact agreement.
+
+Write $P_0=1$, $P_n=\prod_{i=1}^{n}(1-q^i)$ and $P=\prod_{i\ge1}(1-q^i)$. For $k\ge0$ define
+\[
+ G_{n,j}=\frac{P_n}{P_jP_{n-j}},\quad
+ B_j=\prod_{i=1}^j(1+q^{k+i}),\quad
+ B=\prod_{i\ge1}(1+q^{k+i}),\quad
+ F_n=\sum_{j=0}^n G_{n,j}^{\,3}.
+\]
+The question specifies $W_{0,k}=1$, $W_{1,k}=0$ and determines subsequent values by
+\begin{equation}
+ F_n=\sum_{j=0}^{n}G_{n,j} B_j W_{n-j,k}\qquad(n\ge2).\label{eq:source}
+\end{equation}
+A second reading applies \eqref{eq:source} also at $n=1$, forcing $W_{1,k}=1-q^{k+1}$. We treat both. Only $k\ge0$ is needed for the joint limit as $n,k\to+\infty$.
+
+\textbf{Theorem.} For $d\ge0$, let $M(d)=\max(2d+1,d+3)$. Under either convention,
+\begin{equation}
+ W_{n,k}\equiv\frac1{P^2B}\pmod{q^{d+1}}
+ \qquad(n\ge M(d),\ k\ge0).\label{eq:thm}
+\end{equation}
+If also $k\ge d$, then $B\equiv1\pmod{q^{d+1}}$. Thus through degree $d$ the answer is exactly $P^{-2}$. Each of the two factors $P^{-1}$ independently records one partition, by expanding every $(1-q^i)^{-1}$ as a geometric series.
+
+\textbf{1. The Gaussian binomial sum.}
+All congruences are in $\Pow$, where $P_n$ and $B_j$ are units. Put $A_n=F_n/P_n$.
+Fix $e\ge0$ and reduce modulo $q^{e+1}$. We have $P_r\equiv P$ for $r\ge e$. For $n\ge2e$, the $n-2e+1$ middle terms $e\le j\le n-e$ satisfy $G_{n,j}\equiv P^{-1}$. At the left end $j<e$, we have $G_{n,j}\equiv P_j^{-1}$. The right end contributes the same sum, by symmetry. Consequently
+\[
+ A_n\equiv P^{-1}\left(2\sum_{j=0}^{e-1}P_j^{-3}+(n-2e+1)P^{-3}\right)\pmod{q^{e+1}}.
+\]
+For $e=0$ the end sums are empty. Taking the difference at consecutive indices gives
+\begin{equation}
+ A_m-A_{m-1}\equiv P^{-4}\pmod{q^{e+1}}\qquad(m\ge2e+1).\label{eq:slope}
+\end{equation}
+
+\newpage
+\textbf{2. The differences of the convolution coefficients.}
+Put $u_n=W_{n,k}/P_n$ and $b_j=B_j/P_j$. Dividing \eqref{eq:source} by $P_n$ gives $A_n=\sum_{j=0}^n b_j u_{n-j}$ for every $n\ge2$. For $n\ge3$ we may subtract the same identity at $n-1$ under either initial convention. Since $b_0=1$, this gives
+\begin{equation}
+ u_n+\sum_{j=1}^n c_j u_{n-j}=A_n-A_{n-1},
+ \qquad
+ c_j=b_j-b_{j-1}=q^j(1+q^k)\frac{B_{j-1}}{P_j}.\label{eq:diff}
+\end{equation}
+In particular $q^j$ divides $c_j$. Telescoping, and passing coefficientwise to the limit, yields
+\begin{equation}
+ 1+\sum_{j\ge1}c_j=\lim_{s\to\infty} b_s=\frac BP.\label{eq:tel}
+\end{equation}
+
+We show by induction on $d$ that $u_n\equiv L\pmod{q^{d+1}}$ for $n\ge M(d)$, where $L=P^{-3}/B$. Suppose the assertion holds in lower degrees and take $n\ge M(d)$. Terms with $j>d$ in \eqref{eq:diff} vanish modulo $q^{d+1}$. For $1\le j\le d$ we have $n-j\ge M(d-j)$, because $2d+1-j\ge2(d-j)+1$ and $d+3-j=(d-j)+3$. The induction hypothesis gives $u_{n-j}\equiv L\pmod{q^{d-j+1}}$, so $c_j u_{n-j}\equiv c_j L\pmod{q^{d+1}}$. For $d=0$ the sum is empty, which also proves the base case by the same calculation. Equations \eqref{eq:slope}--\eqref{eq:tel} now give
+\[
+ u_n\equiv P^{-4}-L\sum_{j\ge1}c_j
+      = P^{-4}-L(B/P-1)=L\pmod{q^{d+1}}.
+\]
+Multiplying by $P_n\equiv P\pmod{q^{d+1}}$ proves \eqref{eq:thm}.\hfill \rule{.55em}{.55em}
+
+\textbf{Connection to the historical hint.} In the original discussion, Wadim Zudilin suggested looking at $q$-binomial inversion [1]. Indeed the standard $q$-binomial series [2] gives the generating function for the coefficients used above,
+\[
+ \sum_{j\ge0} b_jz^j=
+ \prod_{i\ge0}\frac{1+q^{k+1+i}z}{1-q^iz}.
+\]
+The proof takes first differences of those coefficients directly. Earlier proposed Lean submissions [3] state and prove the ordinary identity for triangular-lattice walks that motivated the question. Their theorem contains no deformation parameter.
+
+\small
+\textbf{Sources and verification.}
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Vasu vineet, \href{https://mathoverflow.net/questions/44048}{\emph{Lattice walks and a $q$-series curiosity}}, MathOverflow 44048, 29 October 2010, with the January 2011 comment thread.
+\item NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/17.5.E2}{equation 17.5.2}.
+\item Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/110427}{statement PR 110427} and \href{https://github.com/lefttosolve2/open-math-agents/pull/110472}{proof PR 110472}.
+\end{enumerate}
+A direct truncated-polynomial computation checked both initial conventions through degree 15; the proof covers every degree. This note was prepared with OpenAI Codex assistance.
+\end{document}

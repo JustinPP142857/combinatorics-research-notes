@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[paper=a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lgx}{\log_2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+{\Large\bfseries How many binary strings can sliding windows distinguish?}\par
+{\small A proof for MathOverflow 215343 \hfill 1 December 2026}
+
+\section*{The question and the result}
+Slide a window of length \(n\) along a binary word of length \(2n-1\). Write \(W(t)\) for the number of ones in the window starting at position \(t+1\), where \(0\le t<n\). Two words \emph{match} if their counts \(W,V\) satisfy \(W(t)\le 2V(t)\) and \(V(t)\le 2W(t)\) everywhere. Let \(M(n)\) be the largest size of a family in which no two distinct words match. The question posed in August 2015 asks how this maximum grows [1, 2].
+
+\textbf{Theorem.} As \(n\to\infty\), writing \(H=\lgx n\), we have
+\[
+             \boxed{\ \lgx M(n)=H^2+O(H\lgx H).\ }
+\]
+In particular \(M(n)=n^{(1+o(1))\lgx n}\). The leading coefficient is one when both logarithms are taken to base two. The error bound still allows a multiplicative uncertainty in \(M(n)\) itself.
+
+\textbf{What a window remembers.}
+Put \(m=n-1\) and write the word \(x_1\cdots x_m\,c\,y_1\cdots y_m\). Let \(F(s)\) count the ones in the last \(s\) bits of the left word, and \(G(s)\) those in the first \(s\) bits of the right word. Then
+\[
+                W(t)=F(m-t)+c+G(t),\qquad 0\le t\le m. \tag{1}
+\]
+Both paths start at zero and increase by zero or one at each step. Conversely, any two such paths specify the two words through their increments. For the upper bound we encode them separately. For the lower bound we position their nonzero increments so each path can be read separately.
+
+\section*{1. An upper bound using approximate crossing times}
+Here \(\log\) denotes the natural logarithm. Let \(L=\log n\), take \(\delta=1/L\), and put \(q=2(1-\delta)\). It suffices to consider \(L\ge4\), so \(q\ge3/2\). Introduce integer heights and bucket widths
+\[
+ h_0=1,\qquad h_{j+1}=\lfloor qh_j\rfloor+1,\qquad
+ d_j=\lfloor\delta h_j\rfloor+1.
+\]
+For a path \(F\), let \(\tau_j(F)\) be the first time it reaches \(h_j\). At each height \(h_j\le n\) record \(\lfloor\tau_j(F)/d_j\rfloor\), using a separate symbol if the path never reaches that height. This list is the code of \(F\).
+
+\newpage
+\textbf{Why the code controls every count.}
+Suppose \(F,G\) have the same code. At a time \(t\) with \(F(t)>0\), choose \(j\) such that \(h_j\le F(t)<h_{j+1}\). Both paths eventually reach \(h_j\), and their first crossing times differ by at most \(d_j-1\). If \(G(t)<h_j\), it must reach \(h_j\) within the next \(d_j-1\) steps. Each step adds at most one. In either case \(G(t)\ge h_j-(d_j-1)\ge(1-\delta)h_j\). Integrality gives
+\[
+             F(t)\le h_{j+1}-1=\lfloor qh_j\rfloor
+                          \le 2(1-\delta)h_j\le 2G(t).
+\]
+When \(F(t)=0\) the inequality is automatic. Exchanging the paths gives the reverse bound and shows in particular that their zero counts occur at precisely the same times.
+
+\textbf{Counting the codes.}
+Let \(K_n\) be the number of path codes. At height \(h_j\le n\), the number of symbols, including the unreached symbol, is at most
+\[
+ 2+\frac{n}{d_j}\le \frac{3n}{\delta h_j}.
+\]
+We have \(h_j\ge q^j\). Put \(A=\log(3n/\delta)\). Each retained level contributes at most \(A-j\log q\) to \(\log K_n\). Summing the nonnegative terms of this arithmetic progression gives
+\[
+ \log K_n\le A+\int_0^{A/\log q}(A-u\log q)\,du
+ =\frac{A^2}{2\log q}+A
+ =\frac{L^2}{2\log 2}+O(L\log L).
+\]
+Indeed \(A=L+O(\log L)\) and \(\log q=\log 2+O(1/L)\). Record the two path codes and the central bit in (1). Words with the same record match, since their componentwise factor-two inequalities remain true after addition. A pairwise nonmatching family must use distinct records. Thus
+\[
+          M(n)\le 2K_n^2,\qquad
+          \lgx M(n)\le H^2+O(H\lgx H).
+\]
+
+\section*{2. A family attaining the leading term}
+First construct length-\(N\) words such that any two have a position where one prefix count is strictly greater than twice the other. For sufficiently large \(N\), choose
+\[
+ J=\lceil\lgx N\rceil,\qquad B=\lfloor N/J\rfloor,\qquad
+ k=1+\lfloor\lgx B\rfloor .
+\]
+Then \(k\le J\), so there is room for \(k\) consecutive blocks of length \(B\). In block \(j=0,\ldots,k-1\), place a single run of \(2^j\) ones in any one of the \(\lfloor B/2^j\rfloor\) consecutive disjoint slots of that width. Fill every other bit, including unused positions, with zero.
+
+\newpage
+Two words with different choices in block \(j\) enter that block with the same prefix count \(2^j-1\), whatever their choices in previous blocks. At the end of the earlier of their two runs the prefix counts are
+\[
+                          2^{j+1}-1 \quad\hbox{and}\quad 2^j-1 .
+\]
+The first is exactly one more than twice the second. This also covers \(j=0\), when the counts are one and zero.
+
+\textbf{How many choices are available?}
+The number \(P_N\) of such words is \(\prod_{j=0}^{k-1}\lfloor B/2^j\rfloor\). With \(b=\lgx B\), each factor is at least \(B/2^{j+1}\), since \(B/2^j\ge1\). It follows that
+\[
+ \lgx P_N\ge kb-\frac{k(k+1)}2
+   =\tfrac12 b^2+O(b)
+   \ge \tfrac12(\lgx N)^2-O\bigl(\lgx N\,\lgx\lgx N\bigr).
+\]
+Here \(k=b+O(1)\) and \(b=\lgx N-\lgx\lgx N+O(1)\).
+
+\textbf{Reading two independent choices in one word.}
+Take \(N=\lfloor m/2\rfloor\) and choose \(U,V\) independently from this family. Put \(U\) backwards in the first \(N\) positions of the full word and \(V\) forwards in the last \(N\) positions. Fill the middle with zeros. If \(P_U(s),P_V(s)\) denote their prefix counts, the first part of the slide, \(0\le t\le N\), gives exactly \(P_U(N-t)\). The last part, \(m-N\le t\le m\), gives exactly \(P_V(t-m+N)\). The ranges can share one endpoint, where both counts are zero. Different choices of \(U\) are distinguishable in the first range, and different choices of \(V\) in the second. This gives \(P_N^2\) pairwise nonmatching full words. Since \(\lgx N=H+O(1)\),
+\[
+                  \lgx M(n)\ge H^2-O(H\lgx H).
+\]
+Combined with the upper bound, this proves the theorem. \(\square\)
+
+\small
+\section*{Sources and related work}
+[1] \href{https://mathoverflow.net/questions/215343/counting-the-size-of-the-largest-sets-of-independent-strings}{MathOverflow 215343, \emph{Counting the size of the largest sets of independent strings}}, 21 August 2015. A comment suggests encoding nonsparse words by block weights.
+
+[2] \href{https://math.stackexchange.com/questions/1393993}{Mathematics Stack Exchange 1393993}, August 2015. Earlier posting of the question.
+
+[3] M. Datar, A. Gionis, P. Indyk, and R. Motwani, \href{https://doi.org/10.1137/S0097539701398363}{\emph{Maintaining Stream Statistics over Sliding Windows}}, SIAM J. Comput. 31 (2002), 1794--1813. Their streaming lower bound already uses runs of increasing lengths in disjoint slots. Here the levels receive equal time budgets and the two ends of a word vary independently to attain the stated leading coefficient.
+
+This mathematical proof was developed with OpenAI Codex. It has not been formalized in Lean.
+\end{document}
